@@ -1198,3 +1198,189 @@ html.vt-lang::view-transition-new(root) {
 .lang-toggle:active {
   transform: scale(0.92);
 }
+
+/* ===== Responsive Polish (Mobile 360–600px & Tablet 601–960px) ===== */
+.modal-panel {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 960px) {
+  .mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-grid {
+    gap: 32px;
+  }
+  html[data-theme="sakura"] .eclipse-wrap {
+    width: 58vw;
+    height: 360px;
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .topbar-inner {
+    height: 62px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .brand-logo {
+    width: 20px;
+    height: 17px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .nav-links a:not(.nav-cta) {
+    display: none;
+  }
+
+  .theme-btn {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+
+  .lang-toggle {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .hero {
+    padding: 56px 0 48px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+
+  .hero-sub {
+    font-size: 14.5px;
+    margin-top: 14px;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .eclipse-wrap {
+    top: -10px;
+    right: -35%;
+    width: 120vw;
+    height: 340px;
+    opacity: 0.55;
+  }
+
+  .crosshair {
+    display: none;
+  }
+
+  html[data-theme="sakura"] .eclipse-wrap {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: calc(100% - 36px);
+    height: 180px;
+    margin: 0 auto 24px;
+    opacity: 1;
+  }
+
+  html[data-theme="sakura"] .hero-sakura {
+    border-radius: 18px;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .work-section {
+    padding: 8px 0 56px;
+  }
+
+  .card-inner {
+    min-height: 196px;
+    padding: 20px 20px 24px;
+  }
+
+  .card-desc {
+    max-width: 100%;
+    font-size: 13.5px;
+  }
+
+  .card-art {
+    width: 72%;
+    height: 120px;
+    opacity: 0.45;
+  }
+
+  .mini-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section {
+    padding: 48px 0;
+  }
+
+  .contact-section {
+    padding: 8px 0 56px;
+  }
+
+  .contact-box {
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .contact-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .contact-actions .btn {
+    width: 100%;
+    font-size: 13px;
+    word-break: break-word;
+  }
+
+  .modal-body {
+    padding: 20px 20px 22px;
+  }
+
+  .modal-art-wrap {
+    height: 130px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+
+  .modal-links .btn {
+    width: 100%;
+  }
+}
