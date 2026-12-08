@@ -1231,13 +1231,18 @@ html.vt-lang::view-transition-new(root) {
     right: 0;
     width: calc(100% - 56px);
     max-width: 1064px;
-    height: clamp(185px, 34vw, 310px);
-    margin: 0 auto 28px;
+    height: clamp(190px, 38vw, 310px);
+    margin: 0 auto 24px;
     opacity: 1;
+    overflow: hidden;
+    border-radius: 20px;
   }
   html[data-theme="sakura"] .hero-sakura {
-    border-radius: 22px;
-    object-position: center 45%;
+    border-radius: 20px;
+    object-fit: cover;
+    object-position: right center;
+    transform: scale(1.58);
+    transform-origin: right center;
     mask-image: none;
     -webkit-mask-image: none;
   }
