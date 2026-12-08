@@ -1205,17 +1205,41 @@ html.vt-lang::view-transition-new(root) {
   overflow-y: auto;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .mini-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .about-grid {
     gap: 32px;
   }
+  .hero {
+    padding: 72px 0 60px;
+  }
+  .eclipse-wrap {
+    top: -30px;
+    right: -14%;
+    width: 96vw;
+    height: 440px;
+    opacity: 0.72;
+  }
+  html[data-theme="sakura"] .hero {
+    padding-top: 28px;
+  }
   html[data-theme="sakura"] .eclipse-wrap {
-    width: 58vw;
-    height: 360px;
-    opacity: 0.55;
+    position: relative;
+    top: 0;
+    right: 0;
+    width: calc(100% - 56px);
+    max-width: 1064px;
+    height: clamp(185px, 34vw, 310px);
+    margin: 0 auto 28px;
+    opacity: 1;
+  }
+  html[data-theme="sakura"] .hero-sakura {
+    border-radius: 22px;
+    object-position: center 45%;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 }
 
