@@ -1,308 +1,268 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Осман Нури — Портфолио</title>
-    <meta name="description" content="Портфолио Османа Нури Муспаева — разработчика C++ и backend-систем." />
-    <meta name="theme-color" content="#05060a" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Осман Нури — Портфолио" />
-    <meta property="og:description" content="C++ · Backend · Golang · Python. Разрабатываю компилятор Aevix, микросервисы и 3D-движок на OpenGL." />
-    <meta property="og:image" content="photo.jpg" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Осман Нури — Портфолио" />
-    <meta name="twitter:description" content="C++ · Backend · Golang · Python. Портфолио Османа Нури Муспаева." />
-    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osman Muspaev — Systems, Compilers &amp; Fullstack Engineering</title>
+  <meta name="description" content="Programming languages, 3D graphics engines, multi-service backends, and AI tooling built by Osman Nuri Muspaev." />
+  <link rel="icon" type="image/png" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Scroll progress indicator -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- Background Grid & Live Starfield Canvas -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
 
-    <!-- Main navigation -->
-    <header class="nav">
-        <a class="nav-logo" href="#top">ON<span class="nav-logo-dot">.</span></a>
-        <nav class="nav-links">
-            <a href="#about">Обо мне</a>
-            <a href="#skills">Навыки</a>
-            <a href="#projects">Проекты</a>
-            <a href="#hobbies">Увлечения</a>
-        </nav>
-        <div class="nav-right">
-            <a class="nav-cta" href="#contact">Связаться</a>
-            <button class="nav-burger" id="navBurger" aria-label="Меню">
-                <span></span><span></span><span></span>
-            </button>
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-logo" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+          <path d="M14 2L26 22H20.5L14 10.8L7.5 22H2L14 2Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">Osman Muspaev</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="https://github.com/OsmanMuspaev" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button class="theme-btn active" data-theme-set="eclipse" type="button">Eclipse</button>
+          <button class="theme-btn" data-theme-set="sakura" type="button">Sakura</button>
         </div>
-    </header>
-
-    <!-- Mobile navigation -->
-    <div class="mobile-menu" id="mobileMenu">
-        <nav class="mobile-menu-links">
-            <a href="#about">01 · Обо мне</a>
-            <a href="#skills">02 · Навыки</a>
-            <a href="#projects">03 · Проекты</a>
-            <a href="#hobbies">04 · Увлечения</a>
-            <a href="#contact">05 · Контакт</a>
-        </nav>
-        <div class="mobile-menu-footer">
-            <a href="mailto:osman.muspaev@yandex.com">osman.muspaev@yandex.com</a>
-            <a href="https://t.me/Osman_Nuri_123" target="_blank" rel="noopener noreferrer">@Osman_Nuri_123</a>
-        </div>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">RU</button>
+        <a href="#contact" class="nav-cta magnetic" data-i18n="navContact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Hero section -->
-    <section class="hero" id="top">
-        <div class="hero-inner">
-            <div class="hero-text" data-reveal>
-                <p class="hero-greeting">// привет, мир</p>
-                <h1 class="hero-name">Осман <span class="gradient-text">Нури</span></h1>
-                <div class="hero-type">
-                    <span>C++ · Backend Developer</span>
-                </div>
-                <p class="hero-sub">
-                    C++ · backend · Go · Python. Учусь на программной инженерии в КФУ, интересуюсь компиляторами, серверной разработкой и компьютерной графикой.
-                </p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary" href="#projects">
-                        <span>Смотреть проекты</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                    <a class="btn btn-ghost" href="#contact">Написать мне</a>
-                </div>
-            </div>
-            <div class="hero-photo-wrap" data-reveal>
-                <div class="hero-photo-frame">
-                    <img src="photo.jpg" alt="Осман Нури" />
-                    <div class="photo-glow"></div>
-                    <div class="photo-badge">
-                        <span class="badge-dot"></span>
-                        <span>открыт к стажировкам</span>
-                    </div>
-                </div>
-            </div>
+  <main id="top">
+    <!-- Hero with Bespoke 3D Eclipse Backdrop -->
+    <section class="hero">
+      <div class="eclipse-wrap" id="eclipse-wrap" aria-hidden="true">
+        <img src="assets/eclipse.jpg" alt="" class="eclipse-img theme-hero-img hero-eclipse" />
+        <img src="assets/sakura-hero.jpg" alt="" class="theme-hero-img hero-sakura" />
+        <span class="crosshair c1">+</span>
+        <span class="crosshair c2">+</span>
+        <span class="crosshair c3">+</span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" style="--delay: 0.05s" data-i18n="eyebrow">SYSTEMS · BACKEND · FULLSTACK · AI</p>
+          <h1 class="hero-title reveal" style="--delay: 0.14s" data-i18n="heroTitle">
+            Engineering tools<br />for ambitious builders.
+          </h1>
+          <p class="hero-sub reveal" style="--delay: 0.24s" data-i18n="heroSub">
+            Programming languages, 3D graphics engines, multi-service backends, and AI tooling — built with a focus on performance, reliability, and developer experience.
+          </p>
+          <div class="hero-actions reveal" style="--delay: 0.34s">
+            <a href="#work" class="btn btn-white magnetic" data-i18n="ctaWork">Explore Work →</a>
+            <a href="#about" class="btn btn-dark magnetic" data-i18n="ctaAbout">About</a>
+          </div>
         </div>
-        <div class="scroll-hint">
-            <span>скролль</span>
-            <div class="scroll-line"><div class="scroll-line-dot"></div></div>
-        </div>
+      </div>
     </section>
 
-    <!-- About section -->
-    <section class="section" id="about">
-        <div class="container">
-            <p class="section-tag" data-reveal>01 · обо мне</p>
-            <h2 class="section-title" data-reveal>Разработка на стыке C++ и <span class="gradient-text">backend.</span></h2>
-            <div class="about-grid">
-                <div class="about-text" data-reveal>
-                    <p>Я Осман, учусь на программной инженерии в КФУ им. В. И. Вернадского. В разработке около двух лет; сейчас ищу позицию junior-разработчика или стажировку с реальными инженерными задачами.</p>
-                    <p>Основные направления — C++ и серверная разработка на Go и Python. В личных проектах делаю компилятор Aevix и воксельный движок, а в командной работе занимался тестовым ядром и интеграцией микросервисов.</p>
+    <!-- Flagship 2x2 Bento Grid -->
+    <section id="work" class="work-section">
+      <div class="container">
+        <div class="bento-2x2">
+          <!-- 1. Aevix -->
+          <article class="project-card reveal-scroll" data-project="aevix" tabindex="0" role="button" aria-label="Open Aevix details">
+            <div class="card-border-glow" aria-hidden="true"></div>
+            <div class="card-inner">
+              <div class="card-head">
+                <div class="card-title-row">
+                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+                  <h3>Aevix <span class="ver">v0.13</span></h3>
                 </div>
-                <aside class="about-profile" data-reveal aria-label="Профиль">
-                    <div class="profile-row"><span>Роль</span><p>Junior C++ / Backend Developer</p></div>
-                    <div class="profile-row"><span>Учёба</span><p>КФУ · программная инженерия</p></div>
-                    <div class="profile-row"><span>Локация</span><p>Симферополь · удалённо</p></div>
-                    <div class="profile-row"><span>Языки</span><p>Русский · английский A2 · турецкий A2</p></div>
-                </aside>
+                <span class="card-arrow">→</span>
+              </div>
+              <p class="card-desc" data-i18n="pAevix">A compiled systems language (C++ / LLVM) with aevix-pm and an experimental Go native backend (Aevix-Forge).</p>
+              <div class="card-art">
+                <img src="assets/aevix.jpg" alt="" loading="lazy" />
+              </div>
             </div>
+          </article>
+
+          <!-- 2. TestApp -->
+          <article class="project-card reveal-scroll" data-project="testapp" tabindex="0" role="button" aria-label="Open TestApp details">
+            <div class="card-border-glow" aria-hidden="true"></div>
+            <div class="card-inner">
+              <div class="card-head">
+                <div class="card-title-row">
+                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="4"/></svg>
+                  <h3>TestApp</h3>
+                </div>
+                <span class="card-arrow">→</span>
+              </div>
+              <p class="card-desc" data-i18n="pTestApp">Multi-service online testing platform: C++20/Crow API, Go Auth (JWT/OAuth), Express BFF, React/TS &amp; Docker.</p>
+              <div class="card-art">
+                <img src="assets/testapp.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Thermik -->
+          <article class="project-card reveal-scroll" data-project="thermik" tabindex="0" role="button" aria-label="Open Thermik details">
+            <div class="card-border-glow" aria-hidden="true"></div>
+            <div class="card-inner">
+              <div class="card-head">
+                <div class="card-title-row">
+                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2L21 7V17L12 22L3 17V7L12 2Z"/><path d="M12 22V12"/><path d="M21 7L12 12L3 7"/></svg>
+                  <h3>Thermik <span class="ver">v1.3</span></h3>
+                </div>
+                <span class="card-arrow">→</span>
+              </div>
+              <p class="card-desc" data-i18n="pThermik">A 2D/3D graphics &amp; game engine written in Rust and WGSL with glTF loading, compact API, and CI benchmarks.</p>
+              <div class="card-art">
+                <img src="assets/thermik.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Agentopolis -->
+          <article class="project-card reveal-scroll" data-project="agentopolis" tabindex="0" role="button" aria-label="Open Agentopolis details">
+            <div class="card-border-glow" aria-hidden="true"></div>
+            <div class="card-inner">
+              <div class="card-head">
+                <div class="card-title-row">
+                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"/></svg>
+                  <h3>Agentopolis</h3>
+                </div>
+                <span class="card-arrow">→</span>
+              </div>
+              <p class="card-desc" data-i18n="pAgentopolis">Real-time AI agent life simulator built with FastAPI, WebSockets, React, Phaser.js, and local LLM (Ollama).</p>
+              <div class="card-art">
+                <img src="assets/agentopolis.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+          </article>
         </div>
+
+        <!-- Secondary Open-Source & Systems Row (6 projects) -->
+        <div class="more-projects reveal-scroll">
+          <p class="more-label" data-i18n="moreLabel">MORE ENGINEERING &amp; OPEN-SOURCE WORK</p>
+          <div class="mini-grid mini-grid-3">
+            <article class="mini-card" data-project="codemorph" tabindex="0" role="button">
+              <div class="mini-top"><strong>CodeMorph</strong><span>Rust · PyTorch</span></div>
+              <p data-i18n="mCodeMorph">Experimental C++ → Rust translator with deterministic core &amp; neural verification.</p>
+            </article>
+            <article class="mini-card" data-project="devtrade" tabindex="0" role="button">
+              <div class="mini-top"><strong>DevTrade</strong><span>Rust · 30k+ LOC</span></div>
+              <p data-i18n="mDevTrade">Pine Script compiler, semantic analyzer &amp; TA/matrix runtime in Rust.</p>
+            </article>
+            <article class="mini-card" data-project="forge" tabindex="0" role="button">
+              <div class="mini-top"><strong>Aevix-Forge</strong><span>Go · 20k+ LOC</span></div>
+              <p data-i18n="mForge">Experimental native compiler backend in Go with custom IR &amp; codegen.</p>
+            </article>
+            <article class="mini-card" data-project="codeflow" tabindex="0" role="button">
+              <div class="mini-top"><strong>CodeFlow</strong><span>Python · v1.4</span></div>
+              <p data-i18n="mCodeFlow">Resumable workflow CLI &amp; diagnostics for coding agents.</p>
+            </article>
+            <article class="mini-card" data-project="zenit" tabindex="0" role="button">
+              <div class="mini-top"><strong>Zenit</strong><span>SwiftUI</span></div>
+              <p data-i18n="mZenit">E2E-encrypted iOS &amp; macOS planner with GitHub &amp; Yandex Disk sync.</p>
+            </article>
+            <article class="mini-card" data-project="netguard" tabindex="0" role="button">
+              <div class="mini-top"><strong>NetGuard</strong><span>macOS · Swift</span></div>
+              <p data-i18n="mNetGuard">Fail-closed per-app network policy manager for macOS.</p>
+            </article>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Skills section -->
-    <section class="section" id="skills">
-        <div class="container">
-            <p class="section-tag" data-reveal>02 · стек</p>
-            <h2 class="section-title" data-reveal>Инструменты в моих <span class="gradient-text">проектах.</span></h2>
-
-            <div class="skills-grid">
-                <div class="skill-card" data-reveal>
-                    <div class="skill-head">
-                        <span class="skill-icon">01</span>
-                        <h3>Языки</h3>
-                    </div>
-                    <div class="chips">
-                        <span class="chip">Python</span>
-                        <span class="chip">C++</span>
-                        <span class="chip">Golang</span>
-                        <span class="chip">JavaScript</span>
-                        <span class="chip">SQL</span>
-                        <span class="chip">Bash</span>
-                    </div>
-                </div>
-                <div class="skill-card" data-reveal>
-                    <div class="skill-head">
-                        <span class="skill-icon">02</span>
-                        <h3>Базы данных</h3>
-                    </div>
-                    <div class="chips">
-                        <span class="chip">PostgreSQL</span>
-                        <span class="chip">MongoDB</span>
-                        <span class="chip">MySQL</span>
-                        <span class="chip">Redis</span>
-                    </div>
-                </div>
-                <div class="skill-card" data-reveal>
-                    <div class="skill-head">
-                        <span class="skill-icon">03</span>
-                        <h3>Инструменты</h3>
-                    </div>
-                    <div class="chips">
-                        <span class="chip">Docker</span>
-                        <span class="chip">Git</span>
-                        <span class="chip">Linux</span>
-                        <span class="chip">Nginx</span>
-                        <span class="chip">CI/CD</span>
-                    </div>
-                </div>
-                <div class="skill-card" data-reveal>
-                    <div class="skill-head">
-                        <span class="skill-icon">04</span>
-                        <h3>Системная разработка</h3>
-                    </div>
-                    <div class="chips">
-                        <span class="chip">OpenGL</span>
-                        <span class="chip">LLVM</span>
-                        <span class="chip">AST</span>
-                        <span class="chip">Многопоточность</span>
-                        <span class="chip">Алгоритмы</span>
-                        <span class="chip">Управление памятью</span>
-                    </div>
-                </div>
-            </div>
+    <!-- About & Stack -->
+    <section id="about" class="about-section">
+      <div class="container about-grid reveal-scroll">
+        <div>
+          <p class="eyebrow" data-i18n="aboutEyebrow">ABOUT</p>
+          <h2 class="section-heading" data-i18n="aboutHeading">Built from first principles.</h2>
+          <p class="about-text" data-i18n="aboutText">
+            I'm Osman Nuri Muspaev, a Software Engineering student building systems across the full stack — from LLVM compilers and Rust graphics engines to FastAPI/Go backends and React/TypeScript interfaces. Open to remote Junior Developer roles and paid internships.
+          </p>
         </div>
+        <div class="stack-panel">
+          <div class="stack-row">
+            <span class="stack-k" data-i18n="sLangs">Languages</span>
+            <span class="stack-v">Go, C++20, Rust, Python, C# (.NET), TypeScript, Swift, SQL</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-k" data-i18n="sBackend">Backend</span>
+            <span class="stack-v">FastAPI, Crow, Express (BFF), REST, WebSockets, JWT/OAuth</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-k" data-i18n="sFrontend">Frontend &amp; Apple</span>
+            <span class="stack-v">React, Vite, Zustand, TanStack Query, SwiftUI, SwiftData</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-k" data-i18n="sAi">AI &amp; Agents</span>
+            <span class="stack-v">PyTorch (Seq2Seq / GRU, BPE), Ollama / OpenAI-compatible API, Agent Workflows</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-k" data-i18n="sInfra">Infra &amp; Systems</span>
+            <span class="stack-v">PostgreSQL, MongoDB, Redis, Docker Compose, nginx, LLVM, CI</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Projects section -->
-    <section class="section" id="projects">
-        <div class="container">
-            <p class="section-tag" data-reveal>03 · проекты</p>
-            <h2 class="section-title" data-reveal>Проекты, над которыми я <span class="gradient-text">работал.</span></h2>
-
-            <div class="projects-list">
-                <article class="project project-featured" data-reveal>
-                    <div class="project-index">01<span>КОМПИЛЯТОР</span></div>
-                    <div class="project-body">
-                        <div class="project-top">
-                            <h3>Aevix</h3>
-                            <p class="project-tags">C++ · LLVM · VS Code</p>
-                        </div>
-                        <p>
-                            Собственный язык программирования и компилятор. Переписал фронтенд на C++: лексический и синтаксический анализ, AST и семантическая проверка. Компиляция стала в 20 раз быстрее относительно первого прототипа.
-                        </p>
-                        <div class="project-details">
-                            <div><span>КОМПИЛЯТОР</span><p>Sema · Arenas &amp; Epochs · Hot Path: векторизация и выравнивание по кэш-линиям</p></div>
-                            <div><span>ИНСТРУМЕНТ</span><p>Расширение VS Code: подсветка синтаксиса и иконки файлов</p></div>
-                        </div>
-                        <a class="project-link" href="https://github.com/AevixLang/Aevix" target="_blank" rel="noopener noreferrer">Код и документация <span aria-hidden="true">↗</span></a>
-                    </div>
-                    <div class="compiler-flow" aria-label="Этапы компилятора"><span>Lexer</span><i></i><span>Parser</span><i></i><span>AST</span><i></i><span>LLVM</span></div>
-                </article>
-
-                <article class="project" data-reveal>
-                    <div class="project-index">02<span>BACKEND</span></div>
-                    <div class="project-body">
-                        <div class="project-top">
-                            <h3>Платформа тестирования</h3>
-                            <p class="project-tags">C++ · Go · Redis · PostgreSQL</p>
-                        </div>
-                        <p>
-                            Платформа связывает веб-интерфейс, C++-ядро автоматической проверки и Go-сервис Telegram-уведомлений. Реализовал бизнес-логику тестирования, работу с сессиями и интеграцию модулей через Redis.
-                        </p>
-                        <div class="project-details">
-                            <div><span>МОЯ ЧАСТЬ</span><p>C++ backend · Go-сервис · интеграция</p></div>
-                            <div><span>ИНФРАСТРУКТУРА</span><p>Redis · PostgreSQL · Docker · REST API</p></div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project" data-reveal>
-                    <div class="project-index">03<span>OPENGL</span></div>
-                    <div class="project-body">
-                        <div class="project-top">
-                            <h3>Воксельный движок</h3>
-                            <p class="project-tags">C++ · OpenGL</p>
-                        </div>
-                        <p>Процедурная генерация мира, чанковая сетка 4×4 и отрисовка геометрии на GPU. Реализовал разрушение и установку блоков; проектирую рендер для дальнейшего развития.</p>
-                        <div class="project-details">
-                            <div><span>ГРАФИКА</span><p>OpenGL · GPU rendering</p></div>
-                            <div><span>МИР</span><p>Генерация · чанки · интерактивные блоки</p></div>
-                        </div>
-                    </div>
-                </article>
-            </div>
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-box reveal-scroll">
+        <div>
+          <p class="eyebrow" data-i18n="contactEyebrow">CONTACT</p>
+          <h2 class="section-heading" data-i18n="contactHeading">Ready for your next engineering team.</h2>
+          <p class="about-text" data-i18n="contactSub">Fastest response on Telegram. Open to remote Junior roles &amp; paid internships.</p>
         </div>
-    </section>
-
-    <!-- Hobbies and languages section -->
-    <section class="section" id="hobbies">
-        <div class="container">
-            <p class="section-tag" data-reveal>04 · вне кода</p>
-            <h2 class="section-title" data-reveal>Жизнь <span class="gradient-text">за пределами</span> IDE</h2>
-
-            <div class="hobbies-grid">
-                <div class="hobby-card" data-reveal>
-                    <span class="hobby-icon">✈️</span>
-                    <h3>Путешествия</h3>
-                    <p>Люблю открывать новое. Пока поездки к озёрам и морю — но мечтаю о больших путешествиях.</p>
-                </div>
-                <div class="hobby-card" data-reveal>
-                    <span class="hobby-icon">🎬</span>
-                    <h3>Аниме</h3>
-                    <p>Любимый жанр, вдохновение и отдых от алгоритмов.</p>
-                </div>
-                <div class="hobby-card" data-reveal>
-                    <span class="hobby-icon">🎮</span>
-                    <h3>Игры и манга</h3>
-                    <p>Гейминг с детства, чтение манги — и разбор того, как устроены игры изнутри.</p>
-                </div>
-                <div class="hobby-card lang-card" data-reveal>
-                    <span class="hobby-icon">🗣️</span>
-                    <h3>Языки</h3>
-                    <ul class="lang-list">
-                        <li>Русский <span>родной</span></li>
-                        <li>Английский <span>A2 · тех. документация</span></li>
-                        <li>Турецкий <span>A2</span></li>
-                    </ul>
-                </div>
-            </div>
+        <div class="contact-actions">
+          <a href="https://t.me/Osman_Nuri_123" target="_blank" rel="noopener" class="btn btn-white magnetic">Telegram @Osman_Nuri_123 →</a>
+          <a href="mailto:osman.muspaev@yandex.com" class="btn btn-dark magnetic">osman.muspaev@yandex.com</a>
+          <a href="https://career.habr.com/osmannurimuspaev" target="_blank" rel="noopener" class="btn btn-dark magnetic">Habr Career ↗</a>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Contact section -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <div class="contact-card" data-reveal>
-                <p class="section-tag">05 · контакт</p>
-                <h2 class="section-title">Хотите работать<br/>вместе? <span class="gradient-text">Давайте обсудим</span></h2>
-                <p class="contact-text">
-                    Открыт к стажировкам и проектным задачам. Пишите — отвечу с удовольствием.
-                </p>
-                <div class="contact-actions">
-                    <a class="btn btn-primary" href="mailto:osman.muspaev@yandex.com">
-                        <span>osman.muspaev@yandex.com</span>
-                    </a>
-                    <a class="btn btn-ghost" href="https://t.me/Osman_Nuri_123" target="_blank" rel="noopener noreferrer">
-                        <span>@Osman_Nuri_123</span>
-                    </a>
-                    <a class="btn btn-ghost" href="https://github.com/OsmanMuspaev" target="_blank" rel="noopener noreferrer">
-                        <span>GitHub</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Osman Nuri Muspaev</span>
+      <div class="footer-links">
+        <a href="https://github.com/OsmanMuspaev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://t.me/Osman_Nuri_123" target="_blank" rel="noopener">Telegram</a>
+        <a href="mailto:osman.muspaev@yandex.com">Email</a>
+      </div>
+    </div>
+  </footer>
 
-    <footer class="footer">
-        <p>© 2026 Осман Нури · Симферополь · сделано с <span class="heart">♥</span> и кодом</p>
-    </footer>
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">✕</button>
+      <div class="modal-art-wrap" id="modal-art-wrap">
+        <img id="modal-art" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta" id="modal-meta"></div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-summary" id="modal-summary"></p>
+        <ul class="modal-bullets" id="modal-bullets"></ul>
+        <div class="modal-stack" id="modal-stack"></div>
+        <div class="modal-links" id="modal-links"></div>
+      </div>
+    </div>
+  </div>
 
-    <script src="js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
