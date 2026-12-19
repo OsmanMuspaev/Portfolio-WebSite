@@ -1,28 +1,15 @@
 # Osman Nuri — Portfolio
 
-A lightweight, responsive portfolio website built with plain HTML, CSS, and JavaScript. The site is deployed as a static GitHub Pages project and has no build step or package manager dependencies.
+Russian and English portfolio with Eclipse and Sakura themes. Browse 16 projects, including 10 Mac apps, as illustrated cards or a list. The graphics lab has three interactive scenes.
 
-## Project structure
+## Local development
 
-```text
-.
-├── index.html       # Page content and metadata
-├── css/style.css    # Layout, visual system, and responsive rules
-├── js/main.js       # Interactions and Three.js background
-├── photo.jpg        # Profile photo
-├── logo.svg         # Brand mark
-├── favicon-32.png   # Browser icon
-└── apple-touch-icon.png
-```
+Use Node.js 22 and npm. Run `npm ci`, then `npm run dev`. Use the HTTP address printed by Vite. Opening the source files directly skips module bundling and may prevent browser texture uploads.
 
-## Run locally
+`npm run build` type-checks the lab and generates both pages in `dist/`. Use `npm run preview` to test that output. Vite uses relative paths for GitHub Pages project URLs.
 
-Open `index.html` in a browser, or serve the repository root with any static HTTP server. Three.js and web fonts are loaded from CDNs, so those features require an internet connection.
+## Editing
 
-## Content updates
-
-Update text and metadata in `index.html`, presentation in `css/style.css`, and behavior in `js/main.js`. Keep links to personal documents and local exports out of Git; PDF files are ignored.
-
-## Deployment
-
-GitHub Pages serves the repository as a static site. Keep asset paths relative to the repository root so they work when hosted under the project path.
+- [Architecture](docs/architecture.md) covers the pages, graphics and accessibility fallbacks.
+- [Content maintenance](docs/content-maintenance.md) covers the project catalog and profile.
+- [Apple Buttons 1.0.0](https://github.com/millkivey/apple-buttons) and [Liquid Glass 1.4.1](https://github.com/millkivey/liquid-glass) are vendored locally. Manrope is self-hosted. See `public/licenses/` for the notices included in the build.

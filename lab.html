@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Три эксперимента с графикой в браузере. Стеклянный узел, четырёхмерный куб и чёрная дыра.">
+  <title>Лаборатория — Осман Муспаев</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/lab.css">
+  <script>
+    try {
+      if (localStorage.getItem('osman_site_lang') === 'en') document.documentElement.lang = 'en';
+    } catch {}
+  </script>
+  <script defer src="./js/interactions.js"></script>
+  <script defer src="./vendor/apple-buttons.js"></script>
+  <script defer src="./js/orbit.js"></script>
+  <script type="module" src="./src/lab.ts"></script>
+  <script defer src="./vendor/liquid-glass.min.js"></script>
+</head>
+<body class="lab">
+  <header class="lab-head wrap">
+    <a class="btn apple-button compact" data-glass="panel" href="./index.html#work">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      <span data-en="Projects">К проектам</span>
+    </a>
+    <h1 data-en="Lab">Лаборатория</h1>
+    <select aria-label="Тема" data-theme-select>
+      <option value="site" data-en="Site">Сайт</option>
+      <option value="dark" data-en="Dark">Тёмная</option>
+      <option value="light" data-en="Light">Светлая</option>
+      <option value="system" data-en="System">Системная</option>
+    </select>
+  </header>
+  <main class="studio wrap">
+    <div class="viewport">
+      <div class="universe" hidden>
+        <img id="orbit" src="./assets/orbit.webp" alt="">
+        <canvas id="flow"></canvas>
+      </div>
+      <img class="still" id="knot-still" src="./assets/web/knot.webp" loading="lazy" alt="" hidden>
+      <img class="still" id="cube-still" src="./assets/web/cube.webp" loading="lazy" alt="" hidden>
+      <canvas id="model"></canvas>
+      <div id="drag" role="group" tabindex="0" aria-describedby="hint"></div>
+      <p id="hint"></p>
+    </div>
+    <aside class="inspector">
+      <h2 id="scene-title" aria-live="polite"></h2>
+      <p id="caption"></p>
+      <div class="lab-panel" data-glass="panel">
+        <label for="speed"><span data-en="Speed">Скорость</span><output id="rate"></output></label>
+        <div class="range" data-glass="slider"><input type="range" min="0" max="200" value="100" id="speed"></div>
+        <label for="amount"><span id="parameter"></span><output id="value"></output></label>
+        <div class="range" data-glass="slider"><input type="range" min="0" max="100" value="52" id="amount"></div>
+        <div class="actions">
+          <button type="button" class="btn primary apple-button" id="pause"><span></span></button>
+          <button type="button" class="btn apple-button" id="reset" data-en="Reset">Сбросить</button>
+        </div>
+      </div>
+      <p id="warning" role="status" hidden></p>
+    </aside>
+    <div class="switch scene-tabs" role="group" aria-label="Сцена" data-glass="tabs">
+      <button type="button" data-scene="knot" data-en="Knot">Узел</button>
+      <button type="button" data-scene="cube" data-en="4D cube">4D-куб</button>
+      <button type="button" data-scene="orbit" data-en="Black hole">Чёрная дыра</button>
+    </div>
+  </main>
+  <noscript>Чтобы управлять сценами, включите JavaScript.</noscript>
+</body>
+</html>

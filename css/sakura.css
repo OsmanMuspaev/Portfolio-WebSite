@@ -1,0 +1,90 @@
+/* Each SVG carries the Eclipse defaults. The same palette applies in the grid and the dialog. */
+[data-theme=sakura] [data-view=grid] .project {
+  background: #fffcfe;
+  color: var(--text);
+  box-shadow: 0 10px 24px -12px #64355e26, 0 1px 3px #64355e12;
+}
+[data-theme=sakura] [data-view=grid] .project::after {
+  box-shadow: inset 0 0 0 1px #6a39531b, inset 0 1px 1px #fff9;
+}
+[data-theme=sakura] [data-view=grid] .description { color: var(--text-dim); }
+[data-theme=sakura] [data-view=grid] .project > .icon {
+  color: #7e3358;
+  background: #fff7;
+  box-shadow: inset 1px 1px 1px #fff, inset -1px -1px 1px #c386a677, 0 2px 10px #7f39651f;
+}
+[data-theme=sakura] [data-view=grid] .project:hover > .icon { background: #fae5f0; }
+[data-theme=sakura] dialog::backdrop { background: #3f213e61; }
+[data-theme=sakura] dialog { background: #fffafdef; box-shadow: 0 24px 80px #52234040; }
+[data-theme=sakura] .close {
+  --glass-tint: #fffafaaf;
+  color: #522343;
+  background: #fffaface;
+  border-color: #fff9;
+  box-shadow: 0 3px 14px #52234024;
+}
+[data-theme=sakura] [data-cover=hikari] {
+  --sky-0: #a4b9f1; --sky-1: #f7bacf; --sky-2: #fff2c7; --sky-3: #ffcaed;
+  --veil-top: #ffcfea; --veil-mid: #ffe4fa; --veil-edge: #fffcec; --veil-ray: #fff9fc;
+  --lake-0: #fee8cd; --lake-1: #ebb6d7; --lake-2: #8398df;
+  --ridge: #a08dbe; --hills: #75659c; --shore: #4a4779; --ripple: #fff9ea;
+}
+[data-theme=sakura] [data-cover=netguard] {
+  --back-0: #eefaff; --back-1: #b6c8ef;
+  --circuit: #667cc7; --node: #f7fdff; --beam: #4f58bc;
+  --core-0: #a2edff; --core-1: #89a9ff; --core-2: #6459c5; --core-3: #4936ac;
+  --chrome-1: #f9fbff; --chrome-2: #7a7ac9; --chrome-3: #f0f8ff; --chrome-4: #756bb8;
+  --enamel: #824c871a;
+}
+[data-theme=sakura] [data-cover=contextkey] {
+  --back-0: #fff0fb; --back-1: #cabef4; --edge: #8d65d2; --node: #775dc0;
+}
+[data-theme=sakura] [data-cover=krystal] {
+  --back-0: #fff6cf; --back-1: #ef9eb9;
+  --crystal-0: #e486b2; --crystal-1: #f39bab; --crystal-2: #f4bec7; --crystal-3: #ab9bfd;
+  --wave: #8b457e66; --hand: #aa4170;
+  --glass-0: #fffdff99; --glass-1: #9c446145; --glass-2: #924e8466;
+}
+[data-theme=sakura] [data-cover=thermik] {
+  --back-0: #fef2fa; --back-1: #c9c4fa; --side: #c180c1; --shadow: #7f5ca7;
+  --ice-0: #fffafa; --ice-1: #eba6cc; --orbit: #9876c6;
+}
+[data-theme=sakura] [data-cover=aevix] {
+  --back-0: #ae98da; --back-1: #ffd2e6; --editor: #fffbfffa; --divider: #9e6d9d36;
+  --syntax: #463353; --keyword: #7541b9; --function: #007676;
+  --return: #bb265c; --cursor: #c31a5c; --badge: #b05389;
+}
+[data-theme=sakura] [data-cover=aelora] {
+  --back-0: #f39da4; --back-1: #ffe1d1; --petal: #fffbf6;
+}
+[data-theme=sakura] [data-cover=zenit] {
+  --back-0: #94dad3; --back-1: #d3efea; --day: #389689;
+  --check-edge: #a2ceca; --check: #378578;
+}
+[data-theme=sakura] [data-cover=callcraft] {
+  --back-0: #ef9db4; --back-1: #ffdfeb; --sound: #aa3866; --echo: #a33e75; --scan: #691340;
+}
+[data-theme=sakura] [data-cover=quota] {
+  --back-0: #83c7cc; --back-1: #d5efed; --tray: #fbffffe6;
+  --labels: #204561; --track: #daedf0; --week: #597ed3; --hours: #20b09c; --bars: #347785;
+}
+[data-theme=sakura] [data-cover=testapp] {
+  --back-0: #9ebcd9; --back-1: #d5e5fd; --sheet: #fffbff; --lines: #9aa8cc; --tick: #38bbab;
+}
+[data-theme=sakura] [data-cover=agentopolis] {
+  --back-0: #ffdfb6; --back-1: #f8b8d5; --skyline: #c686b280;
+  --house: #9e6d9e; --roof: #ffd4de; --window: #715083; --road: #80507d;
+}
+[data-theme=sakura] [data-cover=animeglass] {
+  --sky-0: #a9c7ff; --sky-1: #ffd1de; --sky-2: #fff0d6; --sky-3: #fcc3e3;
+  --peaks: #cb8cab; --bank: #9a668f; --pond: #fab0cb; --gate: #9e3656;
+}
+[data-theme=sakura] [data-cover=xraybar] {
+  --back-0: #f5fbff; --back-1: #a4cde8; --grid: #376fa0;
+}
+[data-theme=sakura] [data-cover=codeflow] {
+  --back-0: #fff3ff; --back-1: #cebef0; --branch: #ab8cd3; --pulse: #6634ba; --step: #844dbe;
+}
+[data-theme=sakura] [data-cover=codemorph] {
+  --back-0: #f4b4c6; --back-1: #f8dddc; --language: #753851; --rust: #ce5f49; --cpp: #6c63c4;
+}

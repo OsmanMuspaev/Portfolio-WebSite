@@ -1,0 +1,22 @@
+Liquid Glass for websites
+Copyright (c) 2026 millkivey
+MIT License, see LICENSE
+
+One part of it is made after the work of somebody else and stays under his licence: the loupe, the second kind of
+drop for tab bars (`--glass-drop-kind: loupe`), together with the clear bar it lies on.
+
+  AndroidLiquidGlass (Backdrop)
+  https://github.com/Kyant0/AndroidLiquidGlass
+  Copyright 2025 Kyant
+  Apache License 2.0, see licenses/Apache-2.0.txt
+
+Taken from there: that the loupe is one lens over the page, the bar and the labels, how large it gets, and how the
+colours part in seven readings, as they are in its example of bottom tabs. And the profile `dome`, which bends along a
+quarter of a circle.
+
+Changed: the original is written in Kotlin and AGSL for Jetpack Compose. Here it is written anew in JavaScript, as an
+SVG filter for Chromium and as a WebGL shader for Safari, Firefox and Android telephones. The bar is clear over a
+picture. The loupe looks outwards in a ring along its rim, and the labels lie still in the middle of it.
+
+The files this is about: src/loupe.js, src/eyepiece.js, boxLoupe in src/paint.js, the profile `dome` in src/optics.js,
+and the files in dist/ that are built from them.

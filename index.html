@@ -1,268 +1,324 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru" data-theme="eclipse">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Osman Muspaev — Systems, Compilers &amp; Fullstack Engineering</title>
-  <meta name="description" content="Programming languages, 3D graphics engines, multi-service backends, and AI tooling built by Osman Nuri Muspaev." />
-  <link rel="icon" type="image/png" href="favicon-32.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060709">
+  <title>Осман Муспаев — портфолио разработчика</title>
+  <meta name="description" content="Осман Муспаев. Разрабатываю сайты, API и приложения для Mac. Беру заказы и рассматриваю предложения об удалённой работе и оплачиваемых стажировках.">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <script>
+    try {
+      if (localStorage.getItem('osman_site_theme') === 'sakura') document.documentElement.dataset.theme = 'sakura';
+      if (localStorage.getItem('osman_site_lang') === 'en') document.documentElement.lang = 'en';
+    } catch { /* Preferences are optional. */ }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="./js/interactions.js"></script>
+  <script defer src="./vendor/apple-buttons.js"></script>
+  <script defer src="./js/orbit.js"></script>
+  <script defer src="./js/covers.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./vendor/liquid-glass.min.js"></script>
 </head>
-<body>
-  <!-- Scroll Progress Hairline -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2.5 9h19m-19 6h19"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.71 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.08 0 0 .99-.32 3.2 1.19a11.1 11.1 0 0 1 5.84 0c2.21-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.9 18A10 10 0 0 1 10 2.2 10.1 10.1 0 1 0 20.9 18Z"/></symbol>
+    <symbol id="flower" viewBox="0 0 24 24"><path d="M8.2 7.3C7.2.1 16.8.1 15.8 7.3c6.5-3.2 9.5 6 2.3 7 5.1 5.2-2.7 10.8-6.1 4.4-3.4 6.4-11.2.8-6.1-4.4-7.2-1-4.2-10.2 2.3-7Z"/><circle cx="12" cy="12" r="1.7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="15" rx="3"/><path d="M8 7V5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="burger" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+  </svg>
 
-  <!-- Background Grid & Live Starfield Canvas -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
-
-  <!-- Top Navigation -->
-  <header class="topbar" id="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand">
-        <svg class="brand-logo" viewBox="0 0 28 24" fill="none" aria-hidden="true">
-          <path d="M14 2L26 22H20.5L14 10.8L7.5 22H2L14 2Z" fill="currentColor"/>
-        </svg>
-        <span class="brand-text">Osman Muspaev</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main">
-        <a href="#work" data-i18n="navWork">Work</a>
-        <a href="#about" data-i18n="navAbout">About</a>
-        <a href="https://github.com/OsmanMuspaev" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a>
-        <div class="theme-switch" role="group" aria-label="Theme">
-          <button class="theme-btn active" data-theme-set="eclipse" type="button">Eclipse</button>
-          <button class="theme-btn" data-theme-set="sakura" type="button">Sakura</button>
-        </div>
-        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">RU</button>
-        <a href="#contact" class="nav-cta magnetic" data-i18n="navContact">Contact</a>
-      </nav>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Осман Муспаев, на главную" data-label="Osman Muspaev, back to top">
+      <img src="./logo.svg" width="48" height="48" alt="">
+    </a>
+    <nav data-glass="panel" id="navigation" aria-label="Навигация" data-label="Navigation">
+      <a href="#top" data-en="Home">Главная</a>
+      <a href="#work" data-en="Projects">Проекты</a>
+      <a href="#about" data-en="About">Обо мне</a>
+      <a href="./lab.html" target="_blank" rel="noopener noreferrer"><span data-en="Lab">Лаборатория</span> <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+    </nav>
+    <div class="utilities">
+      <button id="language" class="apple-button" type="button" aria-label="Switch to English" data-label="Переключить на русский"><svg aria-hidden="true" class="icon"><use href="#globe"/></svg><span data-en="EN">RU</span></button>
+      <a class="btn apple-button compact" data-glass="panel" href="#contact"><span data-en="Contact">Связаться</span> <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+      <button id="menu" aria-label="Меню" data-label="Menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="icon"><use href="#burger"/></svg><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero with Bespoke 3D Eclipse Backdrop -->
-    <section class="hero">
-      <div class="eclipse-wrap" id="eclipse-wrap" aria-hidden="true">
-        <img src="assets/eclipse.jpg" alt="" class="eclipse-img theme-hero-img hero-eclipse" />
-        <img src="assets/sakura-hero.jpg" alt="" class="theme-hero-img hero-sakura" />
-        <span class="crosshair c1">+</span>
-        <span class="crosshair c2">+</span>
-        <span class="crosshair c3">+</span>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="sky" aria-hidden="true">
+        <div class="universe">
+          <img id="orbit" src="./assets/orbit.webp" fetchpriority="high" alt="">
+          <canvas id="flow"></canvas>
+        </div>
+        <img id="sakura" fetchpriority="low" src="./assets/web/sakura-hero.webp" alt="">
       </div>
-
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow reveal" style="--delay: 0.05s" data-i18n="eyebrow">SYSTEMS · BACKEND · FULLSTACK · AI</p>
-          <h1 class="hero-title reveal" style="--delay: 0.14s" data-i18n="heroTitle">
-            Engineering tools<br />for ambitious builders.
-          </h1>
-          <p class="hero-sub reveal" style="--delay: 0.24s" data-i18n="heroSub">
-            Programming languages, 3D graphics engines, multi-service backends, and AI tooling — built with a focus on performance, reliability, and developer experience.
-          </p>
-          <div class="hero-actions reveal" style="--delay: 0.34s">
-            <a href="#work" class="btn btn-white magnetic" data-i18n="ctaWork">Explore Work →</a>
-            <a href="#about" class="btn btn-dark magnetic" data-i18n="ctaAbout">About</a>
-          </div>
+      <div class="wrap intro">
+        <h1 id="name">
+          <span data-en="Osman">Осман</span>
+          <span data-en="Muspaev">Муспаев</span>
+        </h1>
+        <p>
+          <span data-en="I build web services and native macOS apps.">Разрабатываю веб-сервисы и нативные приложения для macOS.</span>
+          <a class="inquiry" href="#contact"><span data-en="Discuss a project or a job offer">Обсудить заказ или вакансию</span> <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </p>
+        <div class="actions">
+          <a data-glass="panel" class="btn primary apple-button" href="#work"><span data-en="My projects">Мои проекты</span> <svg aria-hidden="true" class="icon"><use href="#down"/></svg></a>
+          <a data-glass="panel" class="btn apple-button github" href="https://github.com/OsmanMuspaev" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#github"/></svg> GitHub <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </div>
       </div>
-    </section>
-
-    <!-- Flagship 2x2 Bento Grid -->
-    <section id="work" class="work-section">
-      <div class="container">
-        <div class="bento-2x2">
-          <!-- 1. Aevix -->
-          <article class="project-card reveal-scroll" data-project="aevix" tabindex="0" role="button" aria-label="Open Aevix details">
-            <div class="card-border-glow" aria-hidden="true"></div>
-            <div class="card-inner">
-              <div class="card-head">
-                <div class="card-title-row">
-                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
-                  <h3>Aevix <span class="ver">v0.13</span></h3>
-                </div>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc" data-i18n="pAevix">A compiled systems language (C++ / LLVM) with aevix-pm and an experimental Go native backend (Aevix-Forge).</p>
-              <div class="card-art">
-                <img src="assets/aevix.jpg" alt="" loading="lazy" />
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. TestApp -->
-          <article class="project-card reveal-scroll" data-project="testapp" tabindex="0" role="button" aria-label="Open TestApp details">
-            <div class="card-border-glow" aria-hidden="true"></div>
-            <div class="card-inner">
-              <div class="card-head">
-                <div class="card-title-row">
-                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="4"/></svg>
-                  <h3>TestApp</h3>
-                </div>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc" data-i18n="pTestApp">Multi-service online testing platform: C++20/Crow API, Go Auth (JWT/OAuth), Express BFF, React/TS &amp; Docker.</p>
-              <div class="card-art">
-                <img src="assets/testapp.jpg" alt="" loading="lazy" />
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. Thermik -->
-          <article class="project-card reveal-scroll" data-project="thermik" tabindex="0" role="button" aria-label="Open Thermik details">
-            <div class="card-border-glow" aria-hidden="true"></div>
-            <div class="card-inner">
-              <div class="card-head">
-                <div class="card-title-row">
-                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2L21 7V17L12 22L3 17V7L12 2Z"/><path d="M12 22V12"/><path d="M21 7L12 12L3 7"/></svg>
-                  <h3>Thermik <span class="ver">v1.3</span></h3>
-                </div>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc" data-i18n="pThermik">A 2D/3D graphics &amp; game engine written in Rust and WGSL with glTF loading, compact API, and CI benchmarks.</p>
-              <div class="card-art">
-                <img src="assets/thermik.jpg" alt="" loading="lazy" />
-              </div>
-            </div>
-          </article>
-
-          <!-- 4. Agentopolis -->
-          <article class="project-card reveal-scroll" data-project="agentopolis" tabindex="0" role="button" aria-label="Open Agentopolis details">
-            <div class="card-border-glow" aria-hidden="true"></div>
-            <div class="card-inner">
-              <div class="card-head">
-                <div class="card-title-row">
-                  <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"/></svg>
-                  <h3>Agentopolis</h3>
-                </div>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc" data-i18n="pAgentopolis">Real-time AI agent life simulator built with FastAPI, WebSockets, React, Phaser.js, and local LLM (Ollama).</p>
-              <div class="card-art">
-                <img src="assets/agentopolis.jpg" alt="" loading="lazy" />
-              </div>
-            </div>
-          </article>
+      <div class="dock wrap">
+        <div class="switch theme" role="group" aria-label="Тема" data-label="Theme" data-glass="tabs" data-glass-source="#orbit">
+          <button type="button" data-value="eclipse" aria-pressed="true" class="active"><svg aria-hidden="true" class="icon"><use href="#moon"/></svg> Eclipse</button>
+          <button type="button" data-value="sakura" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#flower"/></svg> Sakura</button>
         </div>
-
-        <!-- Secondary Open-Source & Systems Row (6 projects) -->
-        <div class="more-projects reveal-scroll">
-          <p class="more-label" data-i18n="moreLabel">MORE ENGINEERING &amp; OPEN-SOURCE WORK</p>
-          <div class="mini-grid mini-grid-3">
-            <article class="mini-card" data-project="codemorph" tabindex="0" role="button">
-              <div class="mini-top"><strong>CodeMorph</strong><span>Rust · PyTorch</span></div>
-              <p data-i18n="mCodeMorph">Experimental C++ → Rust translator with deterministic core &amp; neural verification.</p>
-            </article>
-            <article class="mini-card" data-project="devtrade" tabindex="0" role="button">
-              <div class="mini-top"><strong>DevTrade</strong><span>Rust · 30k+ LOC</span></div>
-              <p data-i18n="mDevTrade">Pine Script compiler, semantic analyzer &amp; TA/matrix runtime in Rust.</p>
-            </article>
-            <article class="mini-card" data-project="forge" tabindex="0" role="button">
-              <div class="mini-top"><strong>Aevix-Forge</strong><span>Go · 20k+ LOC</span></div>
-              <p data-i18n="mForge">Experimental native compiler backend in Go with custom IR &amp; codegen.</p>
-            </article>
-            <article class="mini-card" data-project="codeflow" tabindex="0" role="button">
-              <div class="mini-top"><strong>CodeFlow</strong><span>Python · v1.4</span></div>
-              <p data-i18n="mCodeFlow">Resumable workflow CLI &amp; diagnostics for coding agents.</p>
-            </article>
-            <article class="mini-card" data-project="zenit" tabindex="0" role="button">
-              <div class="mini-top"><strong>Zenit</strong><span>SwiftUI</span></div>
-              <p data-i18n="mZenit">E2E-encrypted iOS &amp; macOS planner with GitHub &amp; Yandex Disk sync.</p>
-            </article>
-            <article class="mini-card" data-project="netguard" tabindex="0" role="button">
-              <div class="mini-top"><strong>NetGuard</strong><span>macOS · Swift</span></div>
-              <p data-i18n="mNetGuard">Fail-closed per-app network policy manager for macOS.</p>
-            </article>
-          </div>
+        <a href="#work" class="descend" aria-label="К проектам" data-label="Go to projects"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        <div class="playback">
+          <button type="button" class="apple-button round" data-glass="panel" id="pause" aria-label="Пауза анимации" data-label="Pause animation" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#stop"/></svg><svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+          </button>
+          <a class="apple-button round" data-glass="panel" id="adjust" href="./lab.html#orbit" aria-label="Настроить чёрную дыру в лаборатории" data-label="Adjust the black hole in the lab">
+            <svg class="icon" aria-hidden="true"><use href="#tune"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- About & Stack -->
-    <section id="about" class="about-section">
-      <div class="container about-grid reveal-scroll">
-        <div>
-          <p class="eyebrow" data-i18n="aboutEyebrow">ABOUT</p>
-          <h2 class="section-heading" data-i18n="aboutHeading">Built from first principles.</h2>
-          <p class="about-text" data-i18n="aboutText">
-            I'm Osman Nuri Muspaev, a Software Engineering student building systems across the full stack — from LLVM compilers and Rust graphics engines to FastAPI/Go backends and React/TypeScript interfaces. Open to remote Junior Developer roles and paid internships.
-          </p>
+    <section class="work wrap" id="work" aria-labelledby="featured-title">
+      <img hidden id="key-icon" alt="" src="./assets/web/contextkey.webp">
+      <div class="section-head" id="projects">
+        <h2 id="featured-title" data-en="Projects">Проекты</h2>
+        <div class="switch categories" role="group" aria-label="Категории проектов" data-label="Project categories" data-glass="tabs">
+          <button type="button" class="active" aria-pressed="true" data-value="all" data-en="All">Все</button>
+          <button type="button" aria-pressed="false" data-value="mac">macOS</button>
+          <button type="button" aria-pressed="false" data-value="dev" data-en="Dev tools">Инструменты</button>
+          <button type="button" aria-pressed="false" data-value="web" data-en="Web">Веб</button>
         </div>
-        <div class="stack-panel">
-          <div class="stack-row">
-            <span class="stack-k" data-i18n="sLangs">Languages</span>
-            <span class="stack-v">Go, C++20, Rust, Python, C# (.NET), TypeScript, Swift, SQL</span>
-          </div>
-          <div class="stack-row">
-            <span class="stack-k" data-i18n="sBackend">Backend</span>
-            <span class="stack-v">FastAPI, Crow, Express (BFF), REST, WebSockets, JWT/OAuth</span>
-          </div>
-          <div class="stack-row">
-            <span class="stack-k" data-i18n="sFrontend">Frontend &amp; Apple</span>
-            <span class="stack-v">React, Vite, Zustand, TanStack Query, SwiftUI, SwiftData</span>
-          </div>
-          <div class="stack-row">
-            <span class="stack-k" data-i18n="sAi">AI &amp; Agents</span>
-            <span class="stack-v">PyTorch (Seq2Seq / GRU, BPE), Ollama / OpenAI-compatible API, Agent Workflows</span>
-          </div>
-          <div class="stack-row">
-            <span class="stack-k" data-i18n="sInfra">Infra &amp; Systems</span>
-            <span class="stack-v">PostgreSQL, MongoDB, Redis, Docker Compose, nginx, LLVM, CI</span>
-          </div>
+        <div class="switch layout" role="group" aria-label="Вид проектов" data-label="Project layout" data-glass="tabs">
+          <button type="button" aria-pressed="true" class="active" aria-label="Сетка" data-label="Grid" data-value="grid"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg></button>
+          <button type="button" aria-pressed="false" aria-label="Список" data-label="List" data-value="list"><svg aria-hidden="true" class="icon"><use href="#list"/></svg></button>
         </div>
+      </div>
+      <div class="featured" data-view="grid">
+        <button type="button" class="project" data-project="hikari" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Hikari</strong>
+          <span class="description" data-en="Live wallpapers across displays">Живые обои для каждого экрана Mac</span>
+          <span class="tools">Swift · Metal · AVFoundation</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="netguard" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>NetGuard</strong>
+          <span class="description" data-en="Network rules for individual apps">Управление доступом приложений к сети</span>
+          <span class="tools">Swift · Network Extension</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="contextkey" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>ContextKey</strong>
+          <span class="description" data-en="Shared memory and tasks for AI agents">Общая память и задачи для ИИ-агентов</span>
+          <span class="tools">SwiftUI · MCP · Rust</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="krystal" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Krystal</strong>
+          <span class="description" data-en="Glass desktop widgets">Стеклянные виджеты для рабочего стола Mac</span>
+          <span class="tools">Swift · Metal</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="thermik" data-category="dev" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Thermik</strong>
+          <span class="description" data-en="2D and 3D game engine">Движок для 2D- и 3D-игр</span>
+          <span class="tools">Rust · Aevix · WGSL</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="aevix" data-category="dev" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Aevix</strong>
+          <span class="description" data-en="Programming language and compiler">Язык программирования и компилятор</span>
+          <span class="tools">C++ · LLVM · Go</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="aelora" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Aelora</strong>
+          <span class="description" data-en="Japanese study and handwriting practice">Японский язык и тренировка письма</span>
+          <span class="tools">SwiftUI · SQLite</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="zenit" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Zenit</strong>
+          <span class="description" data-en="Tasks, habits and spending on Mac and iPhone">Задачи, привычки и расходы на Mac и iPhone</span>
+          <span class="tools">SwiftUI · SwiftData</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="callcraft" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Callcraft</strong>
+          <span class="description" data-en="Prompts and local call transcription">Расшифровка звонков и подсказки на Mac</span>
+          <span class="tools">SwiftUI · whisper.cpp</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="quota" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>QuotaTray</strong>
+          <span class="description" data-en="Codex usage in the menu bar">Лимиты Codex в строке меню Mac</span>
+          <span class="tools">Electron · JavaScript</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="testapp" data-category="web" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>TestApp</strong>
+          <span class="description" data-en="Courses, quizzes and results">Платформа для курсов и онлайн-тестирования</span>
+          <span class="tools">Go · C++ · React</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="agentopolis" data-category="web" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>Agentopolis</strong>
+          <span class="description" data-en="A pixel city populated by AI agents">Симулятор города, где жители — ИИ-агенты</span>
+          <span class="tools">FastAPI · Phaser · React</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="animeglass" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>AnimeGlass Wallpaper</strong>
+          <span class="description" data-en="A video wallpaper library for Mac">Библиотека видеообоев для Mac</span>
+          <span class="tools">SwiftUI · AVFoundation</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="xraybar" data-category="mac" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>XrayBar</strong>
+          <span class="description" data-en="Menu bar proxy client">Управление прокси из строки меню</span>
+          <span class="tools">Swift · Xray-core</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="codeflow" data-category="dev" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>CodeFlow</strong>
+          <span class="description" data-en="Agent workflows in the terminal">Запуск и возобновление задач ИИ-агентов</span>
+          <span class="tools">Python · CLI</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button type="button" class="project" data-project="codemorph" data-category="dev" aria-haspopup="dialog">
+          <span class="cover" aria-hidden="true"></span>
+          <strong>CodeMorph</strong>
+          <span class="description" data-en="An experimental C++ to Rust translator">Экспериментальный переводчик с C++ на Rust</span>
+          <span class="tools">Rust · Python</span>
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="contact-section">
-      <div class="container contact-box reveal-scroll">
-        <div>
-          <p class="eyebrow" data-i18n="contactEyebrow">CONTACT</p>
-          <h2 class="section-heading" data-i18n="contactHeading">Ready for your next engineering team.</h2>
-          <p class="about-text" data-i18n="contactSub">Fastest response on Telegram. Open to remote Junior roles &amp; paid internships.</p>
+    <section class="lab-invite wrap">
+      <h2 data-en="Lab">Лаборатория</h2>
+      <p data-en="Three interactive graphics experiments. Rotate a glass knot, explore a four-dimensional cube or adjust the glow around a black hole.">Три эксперимента с графикой в браузере. Можно вращать стеклянный узел и четырёхмерный куб или менять свечение чёрной дыры с главного экрана.</p>
+      <a class="btn apple-button" data-glass="panel" href="./lab.html"><span data-en="Open the lab">Открыть лабораторию</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div class="bio">
+        <h2 id="about-title" data-en="About me">Обо мне</h2>
+        <p data-en="In my web projects, I usually work on both the backend and the interface. Many of my Mac apps started as tools I wanted for my own day-to-day work.">В веб-проектах я обычно работаю и над серверной частью, и над интерфейсом. А для Mac часто пишу то, чего мне самому не хватает в повседневной работе.</p>
+        <p data-en="I’m particularly interested in how animation and visual effects work in interfaces. On this site, I’ve been experimenting with light refraction in the navigation bar and transitions between themes.">Мне интересно, как устроены анимации и визуальные эффекты в интерфейсах. На этом сайте, например, я экспериментирую с преломлением света в панели навигации и переходами между темами.</p>
+        <p data-en="I also work on systems programming and computer graphics. I’m writing a compiler for my own language and building an engine for 2D and 3D games.">Параллельно занимаюсь системным программированием и компьютерной графикой. Пишу компилятор для своего языка и разрабатываю движок для 2D- и 3D-игр.</p>
+        <p class="education" data-en="I study software engineering at Vernadsky University.">Учусь в КФУ им. В. И. Вернадского по направлению «Программная инженерия».</p>
+        <a class="btn apple-button" data-glass="panel" href="#contact"><span data-en="Discuss a project">Обсудить проект</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="skills">
+        <h3 data-en="Tools I use">С чем работаю</h3>
+        <details>
+          <summary><span data-en="Languages">Языки</span><span>C++20, Go, Rust, Python, Swift, TypeScript, JavaScript, SQL, Aevix</span></summary>
+          <p data-en="I wrote the Aevix compiler in C++ and use Rust for Thermik. I use Swift for Mac apps and Go, Python and C++ for web services.">На C++ я написал компилятор Aevix, на Rust разрабатываю движок Thermik. Для приложений под macOS использую Swift, для веб-сервисов — Go, Python и C++.</p>
+        </details>
+        <details>
+          <summary><span data-en="Backend">Бэкенд</span><span>FastAPI, Crow, Node.js, Express, REST, WebSockets, OAuth, JWT</span></summary>
+          <p data-en="TestApp uses C++ and Crow for courses and Go for GitHub and Yandex sign-in. Express connects the web client to both services. Agentopolis uses FastAPI and Pydantic.">В TestApp API для курсов написан на C++ с Crow, а вход через GitHub и Яндекс — на Go. Express связывает эти сервисы с веб-интерфейсом. В Agentopolis использую FastAPI и Pydantic.</p>
+        </details>
+        <details>
+          <summary><span data-en="Frontend">Фронтенд</span><span>React, Vite, HTML, CSS, Tailwind CSS, Zustand, TanStack Query</span></summary>
+          <p data-en="TestApp uses React Router and styled-components. In Agentopolis, I render the city with Phaser, manage UI state with Zustand and validate data with Zod.">В TestApp использую React Router и styled-components. В Agentopolis рисую город с помощью Phaser, храню состояние интерфейса в Zustand и проверяю данные через Zod.</p>
+        </details>
+        <details>
+          <summary><span data-en="Apps">Приложения</span><span>SwiftUI, AppKit, SwiftData, AVFoundation, WebKit, Tauri, Electron</span></summary>
+          <p data-en="Hikari uses AVFoundation for video and WebKit for web wallpapers. Callcraft uses ScreenCaptureKit and Vision. I use Tauri for a ContextKey client and Electron for QuotaTray.">В Hikari за видео отвечает AVFoundation, за веб-обои — WebKit. В Callcraft использую ScreenCaptureKit и Vision. Для ContextKey есть клиент на Tauri, для QuotaTray я выбрал Electron.</p>
+        </details>
+        <details>
+          <summary><span data-en="Data">Данные</span><span>PostgreSQL, MongoDB, Redis, SQLite, SQLAlchemy</span></summary>
+          <p data-en="TestApp stores courses and results in PostgreSQL, accounts in MongoDB and sessions in Redis. Aelora keeps its local data in SQLite.">В TestApp курсы и результаты хранятся в PostgreSQL, учётные записи — в MongoDB, сессии — в Redis. Для локальных данных Aelora использую SQLite.</p>
+        </details>
+        <details>
+          <summary><span data-en="Games & graphics">Игры и графика</span><span>Metal, wgpu, WGSL, WebGL, Three.js, GLSL, OpenGL, Rapier</span></summary>
+          <p data-en="Thermik uses wgpu and WGSL for rendering and Rapier for physics. I built the glass objects in the lab with Three.js and custom GLSL shaders.">В Thermik использую wgpu и шейдеры на WGSL для отрисовки, Rapier — для физики. Стеклянные фигуры в лаборатории сделаны на Three.js с шейдерами на GLSL.</p>
+        </details>
+        <details>
+          <summary><span data-en="AI & agents">ИИ и агенты</span><span>MCP, Ollama, PyTorch, whisper.cpp</span></summary>
+          <p data-en="Agents read ContextKey notes through MCP. Agentopolis connects to local models via Ollama. I experiment with PyTorch in CodeMorph and use whisper.cpp for transcription in Callcraft.">Через MCP агенты получают доступ к заметкам ContextKey. В Agentopolis подключаю локальные модели через Ollama. В CodeMorph экспериментирую с PyTorch, а в Callcraft использую whisper.cpp для расшифровки речи.</p>
+        </details>
+        <details>
+          <summary><span data-en="Tooling">Инструменты</span><span>Git, Docker Compose, nginx, GitHub Actions, CMake, LLVM, pytest, Vitest</span></summary>
+          <p data-en="I use Docker Compose to run TestApp services together, CMake to build the Aevix compiler and LLVM to generate code. Agentopolis uses pytest, Ruff and mypy for the backend and Vitest and Biome for the frontend.">Сервисы TestApp запускаю вместе через Docker Compose. Для сборки Aevix использую CMake, для генерации кода — LLVM. В Agentopolis проверяю бэкенд с помощью pytest, Ruff и mypy, а фронтенд — с помощью Vitest и Biome.</p>
+        </details>
+        <details>
+          <summary><span data-en="Coursework">В университете</span><span>C#, .NET, Avalonia</span></summary>
+          <p data-en="My C# coursework covers desktop interfaces in Avalonia, threads, synchronization and asynchronous tasks.">На практических занятиях писал приложения на C# с интерфейсом на Avalonia, работал с потоками, синхронизацией и асинхронными задачами.</p>
+        </details>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" data-en="Get in touch">На связи</h2>
+        <p data-en="Need a website, a Mac app, an API or a Telegram bot? Tell me what you’re building and who it’s for. If you have a design or an example in mind, send me a link.">Разрабатываю на заказ сайты, приложения для Mac, API и Telegram-ботов. Расскажите, что хотите сделать и для кого. Если есть макет или пример похожего проекта, пришлите ссылку.</p>
+        <p data-en="I’m also open to remote roles and paid internships.">Также рассматриваю удалённую работу и оплачиваемые стажировки.</p>
+        <div class="actions">
+          <a data-glass="panel" class="btn primary apple-button" href="https://t.me/Osman_Nuri_123" target="_blank" rel="noopener noreferrer"><span data-en="Message me on Telegram">Написать в Telegram</span> <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
+          <button type="button" class="btn apple-button" id="copy-email" data-glass="panel"><span data-en="Copy email address" aria-live="polite">Скопировать адрес</span> <svg aria-hidden="true" class="icon"><use href="#copy"/></svg></button>
+          <a class="text-link" href="https://career.habr.com/osmannurimuspaev" target="_blank" rel="noopener noreferrer"><span data-en="Habr Career">Хабр Карьера</span> <svg aria-hidden="true" class="icon"><use href="#external"/></svg></a>
         </div>
-        <div class="contact-actions">
-          <a href="https://t.me/Osman_Nuri_123" target="_blank" rel="noopener" class="btn btn-white magnetic">Telegram @Osman_Nuri_123 →</a>
-          <a href="mailto:osman.muspaev@yandex.com" class="btn btn-dark magnetic">osman.muspaev@yandex.com</a>
-          <a href="https://career.habr.com/osmannurimuspaev" target="_blank" rel="noopener" class="btn btn-dark magnetic">Habr Career ↗</a>
-        </div>
+        <a id="email" href="mailto:osman.muspaev@yandex.com">osman.muspaev@yandex.com</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Osman Nuri Muspaev</span>
-      <div class="footer-links">
-        <a href="https://github.com/OsmanMuspaev" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://t.me/Osman_Nuri_123" target="_blank" rel="noopener">Telegram</a>
-        <a href="mailto:osman.muspaev@yandex.com">Email</a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span data-en="© 2026 Osman Nuri Muspaev">© 2026 Осман Нури Муспаев</span>
+    <a href="#top"><span data-en="Back to top">Наверх</span> <svg aria-hidden="true" class="icon"><use href="#down"/></svg></a>
   </footer>
 
-  <!-- Project Case Study Modal -->
-  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close">✕</button>
-      <div class="modal-art-wrap" id="modal-art-wrap">
-        <img id="modal-art" src="" alt="" />
-      </div>
+  <dialog id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="close apple-button" data-glass="panel" aria-label="Закрыть" data-label="Close"><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
+      <div id="art"></div>
       <div class="modal-body">
-        <div class="modal-meta" id="modal-meta"></div>
-        <h3 class="modal-title" id="modal-title"></h3>
-        <p class="modal-summary" id="modal-summary"></p>
-        <ul class="modal-bullets" id="modal-bullets"></ul>
-        <div class="modal-stack" id="modal-stack"></div>
-        <div class="modal-links" id="modal-links"></div>
+        <h2 id="modal-title"></h2>
+        <p id="summary"></p>
+        <p id="detail"></p>
+        <div id="stack"></div>
+        <div id="links" class="actions"></div>
       </div>
     </div>
-  </div>
-
-  <script src="js/main.js"></script>
+  </dialog>
 </body>
 </html>

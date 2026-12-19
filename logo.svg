@@ -1,15 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6ee7ff"/>
-      <stop offset="55%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#f472b6"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="#0b0d16"/>
-  <rect x="8" y="8" width="496" height="496" rx="108" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="5"/>
-  <text x="256" y="256" dominant-baseline="central" text-anchor="middle"
-        font-family="'Helvetica Neue', 'Arial', sans-serif" font-weight="800"
-        font-size="232" letter-spacing="2" fill="url(#g)">ON</text>
-  <circle cx="398" cy="342" r="30" fill="url(#g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#fff">
+  <title>Osman Muspaev</title>
+  <path d="M8.2 40A24 24 0 0 1 38 10.1L34 17.8A15.5 15.5 0 0 0 15.8 36Z"/>
+  <path d="M54.8 30A24 24 0 0 1 17 52.5L26.5 47.8A15.5 15.5 0 0 0 46.3 35.6Z"/>
+  <path d="M2.5 47.4C23 38.7 47.5 26.4 63 17C51.5 30 25 46 5 53C1 54.2-1 48.9 2.5 47.4Z"/>
+  <path d="M50 1C51.5 8.5 52.5 9.5 60 11C52.5 12.5 51.5 13.5 50 21C48.5 13.5 47.5 12.5 40 11C47.5 9.5 48.5 8.5 50 1Z"/>
 </svg>
